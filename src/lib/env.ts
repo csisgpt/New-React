@@ -1,0 +1,8 @@
+import { z } from "zod";
+
+const EnvSchema = z.object({
+  VITE_SUPABASE_URL: z.string().url(),
+  VITE_SUPABASE_ANON_KEY: z.string().min(20)
+});
+
+export const env = EnvSchema.parse(import.meta.env);
